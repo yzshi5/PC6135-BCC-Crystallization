@@ -1,0 +1,1031 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=23pt,headsep=20pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,xcolor,fancyhdr,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142C42}
+\definecolor{sea}{HTML}{006F6C}
+\definecolor{muted}{HTML}{485F71}
+\definecolor{warm}{HTML}{AE4E17}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Local body-centered cubic crystallization from radial pair forces},pdfauthor={Research draft prepared with ChatGPT}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\color{muted}MATHEMATICAL PHYSICS \enspace / \enspace PC-6135}
+\rhead{\sffamily\small\color{muted}Research draft v2 \enspace 13 December 2026}
+\cfoot{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height \headrulewidth\hfill}}
+\usepackage{titlesec}
+\titleformat{\section}{\color{ink}\large\bfseries}{\thesection}{.7em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\thesubsection}{.7em}{}
+\setlength{\parindent}{1.1em}\setlength{\parskip}{2.4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\baselinestretch}{1.035}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\LL}{\Lambda}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\skewpart}{\operatorname{skew}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\subhead}[1]{\par\smallskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\newcommand{\compactlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\topsep}{3pt}}
+\raggedbottom
+\begin{document}
+\noindent{\Large\color{sea}\sffamily Physics Commons \quad\textbar\quad Grand challenge PC-6135}\par\vspace{7pt}
+{\noindent\fontsize{23}{27}\selectfont\bfseries\color{ink} Local body-centered cubic crystallization\\from radial pair forces\par}
+\vspace{7pt}
+\noindent{\color{muted}\sffamily A three-dimensional sufficient-condition theorem for independent review}\par
+\medskip
+\noindent\textbf{Abstract.}
+Consider identical particles in free space with a smooth radial pair interaction.
+We give a family with two attractive distance scales, repulsive shoulders and an optional
+nonpositive tail of order $O(r^{-6})$. We show that the minimum energy of
+$N$ particles exceeds $N$ times the body-centered cubic (BCC) lattice energy per site by
+$\Theta(N^{2/3})$. Every sequence with $o(N)$ excess has a subsequence converging locally,
+after translations to particles, to an oriented BCC lattice at the original physical scale.
+The family contains an open set in a weighted $C^2$ norm after the equilibrium
+spacing is allowed to adjust. A separate coefficient-space result gives
+real analytic sums of even inverse powers with a
+singular core and a $-C_6 r^{-6}$ leading tail. The proof uses a small integer
+enumeration for the 14-neighbor
+environment. To control long-range forces, we develop lattice coordinates on thin tubes
+around particle pairs and cancel the linear strain term by averaging over cubic frames.
+The only pressure condition is on the whole lattice sum. An additional rigidity
+estimate gives BCC order on growing balls around most particles of exact minimizers.
+\par\medskip
+\begin{center}
+\begin{minipage}[c]{.39\linewidth}
+\centering
+\begin{tikzpicture}[scale=.94,x={(1.14cm,-.30cm)},y={(.70cm,.54cm)},z={(0cm,1.19cm)}]
+\foreach \i in {-1,1}{\foreach \j in {-1,1}{
+\draw[muted!60] (-1,\i,\j)--(1,\i,\j) (\i,-1,\j)--(\i,1,\j) (\i,\j,-1)--(\i,\j,1);
+\foreach \k in {-1,1}{\draw[sea!65,thin] (0,0,0)--(\i,\j,\k);}}}
+\foreach \i in {-2,2}{
+\draw[warm!80,dashed] (0,0,0)--(\i,0,0) (0,0,0)--(0,\i,0) (0,0,0)--(0,0,\i);
+\fill[warm] (\i,0,0) circle (2.75pt) (0,\i,0) circle (2.75pt) (0,0,\i) circle (2.75pt);}
+\foreach \i in {-1,1}{\foreach \j in {-1,1}{\foreach \k in {-1,1}{\fill[sea] (\i,\j,\k) circle (2.75pt);}}}
+\fill[ink] (0,0,0) circle (3.25pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.56\linewidth}
+\textbf{The local geometry.} The lattice is
+\[
+\LL=2\Z^3\cup((1,1,1)+2\Z^3).
+\]
+Its first two neighbor shells consist of
+{\color{sea}eight cube corners at $\sqrt{3}$} and
+{\color{warm}six axial sites at $2$}.
+The distances among these fourteen sites,
+together with their distances to the central site,
+have squared values
+\[
+ J=\{3,4,8,11,12,16\}.
+\]
+The proof recovers the whole environment using only radial constraints.
+\end{minipage}
+\end{center}
+\subhead{Scope}
+The written problem asks for explicit conditions yielding a full-rank,
+particle-centered periodic limit in dimension two or three \cite{pc}.
+We treat an engineered three-dimensional family. The narrow distance bands and very
+small sufficient tail size make these mathematical inverse-design examples.
+No experimental fit, single macroscopic orientation, or resolution of the separate
+planar $12$--$6$ Lennard--Jones checker is claimed.
+The numerical constants are conservative so that each inequality can be audited.
+Three exact programs check the local classification. The remaining proof is analytic.
+\newpage
+\section{Potential class and statement}
+For a finite set $X\subset\R^3$, let
+\[
+ E_U(X)=\frac12\sum_{x\in X}\sum_{y\in X\setminus\{x\}} U(|y-x|),
+ \qquad e_N(U)=\inf_{|X|=N}E_U(X).
+\]
+Lengths are in units in which the desired cube side is $2$. At the end we allow
+an arbitrary dilation. Set $a=8/5$, $H=10^4$, $h=10^{-6}$, $b=65/4$ and
+$\epsilon=10^{-140}$. Let $\beta_3,\beta_4\in[1,1.02]$, and put
+$\beta_j=0$ for $j\in J\setminus\{3,4\}$.
+Choose a smooth function $\chi$ with $0\le\chi\le1$, equal to $1$ for $t\le b$
+and $0$ for $t\ge17$. Define
+\begin{equation}\label{eq:base}
+ \psi(t)=
+ \begin{cases}
+ \exp[-t^2/(1-t^2)]& |t|<1,\\
+ 0& |t|\ge1 ,
+ \end{cases}
+ \qquad
+ B(r)=H\chi(r^2)-\sum_{j\in J}(H+\beta_j)\psi((r^2-j)/h).
+\end{equation}
+For example take $\chi(t)=f(17-t)/(f(17-t)+f(t-b))$, with
+$f(s)=e^{-1/s}$ for $s>0$ and $0$ otherwise. The baseline has attractive wells
+at the two inner shells. Four outer windows admit the other distances of a BCC
+environment at zero baseline energy. The BCC squared lengths through $17$ are
+exactly $J$, by the common parity of the three coordinates.
+
+\subhead{Hypotheses}
+Suppose $U\in C^\infty(0,\infty)$, $U(r)\ge H/2$ for $0<r\le a$, and
+$U(r)=B(r)+W(r)$ for $r\ge a$, where
+\begin{align}
+ & W(r)\le0,\qquad
+ \norm{W}_*:=\max_{0\le j\le2}\sup_{r\ge a}(1+r)^{6+j}|W^{(j)}(r)|
+ \le \epsilon, \label{eq:norm}\\
+ & \sum_{v\in\LL\setminus\{0\}} |v|W'(|v|)=0 . \label{eq:pressure}
+\end{align}
+The core bound controls energy. For a repulsive force near zero impose also
+$U'<0$ there. Examples include $W=0$ with $r^{-12}f(a-r)$ added to $B$.
+Section~\ref{sec:open} gives open families with this force condition.
+The value of the reference energy per particle is
+\begin{equation}\label{eq:bulk}
+ e(U)= -4\beta_3-3\beta_4+\frac12\sum_{v\in\LL\setminus\{0\}}W(|v|).
+\end{equation}
+Both lattice sums converge absolutely. The pressure equation sets the derivative
+of the bulk energy with respect to uniform dilation to zero, since $B'$ vanishes
+on every shell.
+\begin{theorem}\label{th:main}
+Under these hypotheses the energy is stable and the infimum is attained for every
+$N\ge1$. For a constant $C$ independent of $N$,
+\[
+ \tfrac1{100} N^{2/3}\le e_N(U)-Ne(U)\le C N^{2/3}.
+\]
+For any sequence $|X_N|=N\to\infty$ with $E_U(X_N)-e_N(U)=o(N)$
+there are particles $x_N\in X_N$, a subsequence and $Q\in\OO(3)$ such that
+\[
+ \sum_{p\in X_N}\delta_{p-x_N}
+ \ \longrightarrow\ \sum_{v\in\LL}\delta_{Qv}
+ \qquad\text{against every continuous compactly supported test function.}
+\]
+The translation-period group of the limit is exactly $Q\LL$.
+\end{theorem}
+The family includes strictly attractive infinite tails and contains an open set
+in a weighted $C^2$ topology after optimizing the spacing (Section~\ref{sec:open}).
+For the finite-range baseline the proof needs only Sections~\ref{sec:geom},
+\ref{sec:energy} and \ref{sec:end}, taking the perturbation energy to be zero.
+
+\section{Recognition by integer Gram matrices}\label{sec:geom}
+Write $S=\{-1,1\}^3$, $A=\{\pm2e_i:1\le i\le3\}$, $P=S\cup A$.
+Here $e_i$ are the coordinate unit vectors.
+\begin{lemma}\label{lem:star}
+Suppose vectors $u_1,\ldots,u_k$ in $\R^3$ have squared lengths within $h$
+of $\{3,4\}$ and all mutual squared distances within $h$ of $J$.
+Then $k\le14$. At equality the rounded squared distances, including those
+to the origin, are those of $P$ up to labeling.
+\end{lemma}
+\begin{proof}
+Let $G_{ij}=2u_i\cdot u_j$ and let $M$ be the integer matrix obtained by
+using the rounded squared lengths $r_i$ and distances $d_{ij}$ in
+$M_{ij}=r_i+r_j-d_{ij}$, with $d_{ii}=0$.
+The entrywise error is at most $3h$ and both matrices have entries of
+absolute value at most $10$. For each minor of order $l\le4$ the determinant
+error is at most $l!\,l\,10^{l-1}3h\le0.288$. All order-four minors of $M$
+vanish by integrality. All smaller principal minors are nonnegative.
+Consequently $M$ is positive semidefinite of rank at most three. Realize $M/2$
+as an exact Gram matrix. Positive rounded distances ensure distinct sites.
+
+In rank at most two, distinct directions make angles at least
+$\arccos(5/8)>\pi/4$, as seen by checking the three pairs of radii. Thus
+there are at most seven sites. In rank three choose a basis sorted by squared
+length. Its doubled Gram matrix $G_0$ has diagonal $(2r_1,2r_2,2r_3)$ and
+off-diagonal entries drawn from
+\[
+ D(r,s)=\{r+s-j:j\in J,\ (r+s-j)^2\le4rs\}.
+\]
+Keep the positive definite choices. For a further vector of squared length $s$,
+its three doubled scalar products $q_i$ with that basis determine it uniquely.
+They obey
+\begin{equation}\label{eq:enum}
+ q_i\in D(r_i,s),\qquad
+ q^T \operatorname{adj}(G_0)q=2s\det G_0 .
+\end{equation}
+No compatibility test among further vectors is needed for an upper bound.
+The exhaustive integer counts are
+\begin{center}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Number of further vectors &0&1&2&3&4&5&6&9&11\\
+Number of bases &61&75&65&71&2&6&1&16&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is a reproducible specification of the finite calculation.
+For each of the four nondecreasing triples in $\{3,4\}^3$, loop over the
+Cartesian product of the three $D$ sets in positions $12,13,23$.
+Reject if the leading $2\times2$ minor or the determinant is nonpositive.
+Count \eqref{eq:enum} by looping over $s=3,4$ and the product of the
+three indicated sets. The 13 maximal triples of off-diagonals are
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Radii squared & Doubled products in positions $12,13,23$\\\midrule
+$333$ & permutations of $(2,2,-2)$ and $(-2,-2,-2)$\\
+$334$ & $(2ab,4a,4b)$ with $a,b=\pm1$\\
+$344$ & $(4a,4b,0)$ with $a,b=\pm1$\\
+$444$ & $(0,0,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are exactly the independent basis types in $P$, also checked by listing
+its ordered triples. The eleven remaining members of $P$ already exhaust
+each maximal list. This proves uniqueness. See \texttt{basis.py} for the
+enumeration and \texttt{anchors.py} for a two-anchor compatibility test.
+
+As a further check, \texttt{cayley\_menger.py} uses only squared distances.
+For each nondegenerate tetrahedron with the origin as a vertex, test all
+$2\cdot6^3$ possible distance tuples for a fifth point. Its Cayley--Menger
+determinant must vanish in three dimensions. The four distances determine
+the new point uniquely by subtraction of the squared-distance equations.
+All $133\,920$ tests give the same histogram, and the program compares
+each of the thirteen maximal lists directly with all eleven BCC tuples.
+\end{proof}
+
+\section{Deleting violations and measuring strain}\label{sec:energy}
+Call a configuration admissible if every pair has distance at least $a$
+and every squared distance at most $b$ lies within $h$ of $J$.
+\begin{lemma}\label{lem:delete}
+One can delete $k$ particles from any finite configuration $X$ to leave
+an admissible $Y$ with $E_U(X)\ge E_U(Y)+1000k$.
+\end{lemma}
+\begin{proof}
+Partition space into half-open cubes of side $0.9$ and let $m$ be the largest
+occupancy. A particle has at most $343m$ other particles at distance below $2.1$
+since the cube-index distance in maximum norm is at most three. The negative
+part of the baseline contributes at most $1.02$ per such pair. The negative
+tail over all distances at least $a$ contributes at most $10^5\epsilon m$
+per particle. Indeed, the shell of cube-index distance $k\ge2$ contains
+$24k^2+2$ cubes and has physical distance at least $0.9(k-1)$, and the inner
+27 cubes use the trivial bound. The entire negative incident energy in
+absolute value is therefore below $400m$.
+
+If $m\ge2$, any particle in a maximally occupied cube has positive contributions
+of at least $5000(m-1)$ because the diameter is below $a$. Its removal
+lowers the energy by more than $1000$. Once $m=1$, remove an endpoint of
+any inadmissible pair. This costs the configuration at least $5000-400$
+in incident energy, since outside the windows up through $b$ the baseline
+is $H$. Repeat until admissible.
+\end{proof}
+
+For admissible $Y$ write $j_{xy}$ for the unique shell label when $|x-y|^2\le b$.
+A neighbor of $x$ is a site with label $3$ or $4$. Write $k_x$ for their
+number. Two such neighbors have squared distance at most $4(4+h)<b$.
+Lemma~\ref{lem:star} gives $k_x\le14$. Call $x$ full when $k_x=14$. Define
+\begin{align}
+ D_x&=14-k_x+\sum_{\substack{y\in Y\setminus\{x\}\\|x-y|^2\le b}}
+       (|x-y|^2-j_{xy})^2,\qquad D=\sum_{x\in Y}D_x,\label{eq:def}\\
+ d_x&=\sum_{p\in Y\cap\overline B(x,40)}D_p,\qquad
+ \EE=\sum_{x\in Y}d_x\le10^6D .\label{eq:local}
+\end{align}
+The last bound follows by packing disjoint balls of radius $0.8$.
+For $|t|\le1$, $1-\psi(t)\ge t^2$ by $e^u\ge1+u$.
+Thus each labeled pair contributes at least
+$-\beta_{j_{xy}}+(|x-y|^2-j_{xy})^2$ to the baseline energy $E_B$.
+A full site has eight and six neighbors of the respective types. At a
+nonfull site the shortfall in total incident well depth is at least
+$14-1.02 k_x\ge0.74(14-k_x)$. All unlabeled baseline energies are nonnegative.
+Counting each pair twice gives
+\begin{equation}\label{eq:basebound}
+ E_B(Y)\ge (-4\beta_3-3\beta_4)|Y|+\tfrac13D.
+\end{equation}
+
+\subsection{Frames and local coordinates}
+For each full site $x$, label its neighbors by $P$ using the rounded
+distances. The freedom in this choice is the group $\GG$ of 48 signed
+permutation matrices, since any distance symmetry fixing the center preserves
+the six axial sites. Use the orthogonal polar factor of the matrix of opposite axial
+differences. This gives exact equivariance under the signed permutations.
+\[
+ M_x e_i=\tfrac14(y_{2e_i}-y_{-2e_i}),\qquad
+ Q_x=M_x(M_x^TM_x)^{-1/2},
+\]
+where $y_s$ has label $s$. The frames at $x$ are precisely $Q_x\GG$.
+For any root $o\in Y$ and any full $x$ within 35 of $o$, put
+$\rho=\min(h,\sqrt{d_o})$. The entire star lies within 40 of $o$,
+so all its squared-distance errors are at most $\rho$. Then
+\begin{equation}\label{eq:frame}
+ |y_s-x-Q_xs|\le 10\rho\qquad(s\in P).
+\end{equation}
+Indeed the actual Gram entries of displacements differ from their reference
+values by at most $3\rho/2$. Each column of $M_x$ uses coefficients
+of absolute sum $1/2$, so $\|M_x^TM_x-I\|_F\le 9\rho/8$ and
+$\|M_x-Q_x\|_F\le 2\rho$ by the singular values.
+Also $|M_x^T(y_s-x)-s|\le 3\sqrt3\,\rho/4$, proving
+\eqref{eq:frame}. Here $\|\cdot\|_F$ is the Frobenius norm.
+
+Now take $|x-o|\le30$, so the same estimate applies at any full
+neighbor of $x$. If the corner neighbor $y=y_s$ is full ($s\in S$), the
+three other corners obtained by flipping one sign of $s$ are its axial
+neighbors. Their three mutual squared distances round to $8$, so their
+directions there are mutually orthogonal in the rounded model. Aligning
+these axes gives a unique closest frame at $y$, with
+$\|Q_y-Q_x\|_F\le 50\rho$. In fact each aligned column differs by
+at most $30\rho/2$, using \eqref{eq:frame} on the three displacements.
+Distinct frames at a site are separated by at least $2$ in Frobenius norm.
+The reverse step has label $-s$, by the same estimates and separation.
+
+Call a site regular if all sites within distance $24$ of it, including itself,
+are full. An irregular site has $d_x\ge1$. From a framed regular root $x$
+we can follow any word of at most nine corner steps. Each intermediate site
+is within $9\sqrt{3+h}<24$. Transport frames by the closest-frame rule.
+For a word of sum $v$ the endpoint differs from $x+Q_xv$ by at most
+\begin{equation}\label{eq:localerror}
+ \left(9\cdot10+50\sqrt3\sum_{j=0}^{8}j\right)\min(h,\sqrt{d_x})
+ \le 4000\min(h,\sqrt{d_x}).
+\end{equation}
+This is at most $0.004$.
+All words with the same sum reach the same point by separation.
+Their terminal frames agree since their difference is at most $2\cdot9\cdot50h<2$.
+Conversely, labels for the same endpoint differ by at most $0.008$,
+hence agree since distinct lattice vectors are at least $\sqrt3$ apart.
+Every $v\in\LL$ can be written as a sum of $m=\|v\|_\infty$ corner steps,
+because each $v_j$ has the parity of $m$ and absolute value at most $m$.
+
+The covering radius of $\LL$ is at most $\sqrt5/2$. For a point in space
+let $a_i\in[0,1]$ be the distances of its coordinates to even integers.
+The squared distance to $\LL$ is the smaller of $\sum a_i^2$ and
+$\sum(1-a_i)^2$. By interchanging the two choices assume $\sum a_i\le3/2$.
+The maximum of $\sum a_i^2$ on this truncated cube is $5/4$.
+Hence every point within 7 of $x$ is within $1.13$ of a generated site, by
+rounding to a lattice vector of norm at most $7+\sqrt5/2<9$.
+In particular every particle in that ball is itself a generated site.
+
+For regular $x,y$ with $|y-x|<3$, the local label $v_{xy}$ of $y$ at $x$
+has length at most $3.004$. Transport along its at most three corner steps
+aligns the unique closest frame at $y$ within $150\min(h,\sqrt{d_x})$.
+Under this alignment
+\begin{equation}\label{eq:cocycle}
+ v_{yx}=-v_{xy},\qquad v_{xz}=v_{xy}+v_{yz}
+\end{equation}
+for regular triples of mutual distances below $3$. To see this, compose the
+label approximations \eqref{eq:localerror} along the triangle. The discrepancy
+is at most $3(0.004)+150h(3.004)<0.02$ between lattice vectors.
+The corresponding frame transports compose because the two aligned frames
+differ by at most $450h<2$. These identities also hold for the reverse
+transition, by uniqueness. Only short patches have been used here.
+
+\section{Matching distant pairs along thin tubes}\label{sec:tubes}
+We now prove the long-range estimate. A proof that discards every pair whose
+\emph{entire surrounding ball} contains a defect can lose a logarithm at
+inverse-sixth-power decay. Instead we use neighborhoods of line segments.
+
+For $v\in\LL\setminus\{0\}$ set $m=\|v\|_\infty$. Fix once and for all a
+balanced word $s_0,\ldots,s_{m-1}$ in $S$ by specifying its partial sums
+\[
+ (p_i)_j=2\left\lfloor \frac{i(m+v_j)}{2m}+\tfrac12\right\rfloor-i
+ \quad(0\le i\le m),\qquad s_i=p_{i+1}-p_i\quad(0\le i<m).
+\]
+Then $p_0=0$, $p_m=v$ and
+$|p_i-iv/m|\le\sqrt3$.
+
+\begin{lemma}\label{lem:tube}
+For an ordered pair $x,y\in Y$ put $r=|x-y|\in[R,2R)$ with $R=2^j$, $j\ge0$,
+$w=R^{3/4}$, and let
+\[
+ T_l=\{z:\dist(z,[x,y])<lw\},\qquad
+ E_{xy}=\sum_{q\in Y\cap T_{110}} d_q .
+\]
+If $E_{xy}\le10^{-60}$, then for every starting frame at $x$ there exists
+$v\in\LL$ with $r/2\le |v|\le 2r$ whose balanced word goes from $x$ to $y$
+through regular sites by closest-frame transport. For fixed $x$ and starting
+frame this assignment is injective in $y$, even across different scales.
+\end{lemma}
+\begin{proof}
+All sites in $T_{110}$ are regular. Every point of $T_{100}$ is within $1.2$
+of a particle. Indeed, follow a straight segment from $x$. A first point
+at distance $1.2$ from $Y$ would be within $1.13$ by the covering result
+at its nearest particle, which belongs to $T_{110}$ because $w\ge1$.
+
+\subhead{Developing coordinates}
+Use every nonempty open cap $T_{100}\cap B(q,1.45)$ with $q\in Y$.
+This includes centers outside $T_{100}$, all still in $T_{110}$.
+These caps cover $T_{100}$ and are convex. Neighboring centers are at
+distance below $2.9$. By \eqref{eq:cocycle} their frame and translation
+transitions are inverse on reversing an edge and consistent on every triple
+overlap. Thus each center $q$ can be assigned a frame $Q_q$ and a label
+$\lambda_q\in\LL$ consistently, starting at the given frame and $\lambda_x=0$.
+For detail, follow a path of overlapping balls, composing the unique transitions.
+Changes of subdivision and changes of ball along a path preserve the composition
+by the triangle identity. Two paths with the same endpoints are homotopic in
+this convex tube. Subdivide the homotopy square into triangles small enough
+that each maps into a cover member. Replacing a path along their boundaries
+leaves the transport unchanged, by the same overlap identity. This proves
+path independence. In particular $\lambda_p-\lambda_q=v_{qp}$ for overlapping
+balls, in the aligned frame.
+
+Let $\theta_q(z)$ be the normalized weights proportional to
+$(1.45-|z-q|)_+$, and define
+\[
+ \Phi(z)=\sum_q\theta_q(z)\{\lambda_q+Q_q^T(z-q)\},
+ \qquad H_0(z)=\sum_q\theta_q(z)Q_q^T .
+\]
+At a site $q\in T_{100}$ only its own weight is positive, since $a>1.45$,
+so $\Phi(q)=\lambda_q$. Two adjacent particles in the interior with distance
+below $2.9$ have overlapping balls there.
+Write $E=E_{xy}$. On $T_{100}$ we have
+\begin{equation}\label{eq:blend}
+ \|\nabla H_0\|_{L^2}+\|\nabla\Phi-H_0\|_{L^2}
+ +\|\nabla H_0\|_{L^\infty}+\|\nabla\Phi-H_0\|_{L^\infty}
+ \le M\sqrt E,\qquad M=10^{15}.
+\end{equation}
+Indeed at most 32 balls meet a point by packing, the denominator is at
+least $0.25$, and each normalized weight has gradient at most $200$
+almost everywhere. Subtract any active affine map before differentiating
+the weights, whose gradients sum to zero. On an overlap the map discrepancies
+are bounded by $5000\sqrt{d_q}$ and the frame discrepancies by
+$150\sqrt{d_q}$ using the regular root $q$ and \eqref{eq:localerror}.
+Thus the sum of the two pointwise errors is bounded by
+$32\cdot200\cdot5150$ times the square root of the sum of the active $d_q$.
+That sum is bounded by $E$ and has integral at most $14E$, since each
+ball has volume below 14. This gives \eqref{eq:blend}, with room to spare.
+The maps are Lipschitz, so these almost-everywhere derivatives suffice.
+
+\subhead{A uniform and an averaged estimate}
+For a function $G$ denote its ball average by $G_t(z)=\frac{1}{|B(0,1)|}\int_{B(0,1)}
+G(z+t\xi)\,\dd\xi$. In the rest of this proof write $H=H_0$ for the
+matrix field only. Take $t=w/1000$. On $T_{50}$,
+\[
+ |H(z)-H_t(z)|\le 3M\sqrt E .
+\]
+Indeed the derivative of the average with respect to scale $s$ is bounded by
+$M\sqrt E\min(1,s^{-3/2})$ by \eqref{eq:blend}.
+For two points in $T_{50}$ at distance $L\le102R$, integration along
+their segment gives
+\[
+ |H_t(z)-H_t(z')|\le 2M\sqrt{L E}/t .
+\]
+To verify the estimate, bound the norm of the gradient at each segment point by
+$|B_t|^{-1/2}$ times the $L^2$ norm of $\nabla H$ on its $t$-ball.
+Cauchy--Schwarz along the segment and Fubini count each spatial point over
+length at most $2t$. Matrix norms in these estimates can be taken as Frobenius norms.
+
+Since $H(x)=Q_x^T$ and $\sqrt R/w\le1$, the derivative of $\Phi$ differs
+from $Q_x^T$ by at most $10^5 M\sqrt E<1/10$ throughout $T_{50}$
+in essential supremum. Thus $\Phi$ is injective and bi-Lipschitz there
+by convexity, applying the gradient bound to $\Phi-Q_x^T(\cdot)$ by mollification on interior segments. In particular $v=\Phi(y)$ has the asserted size.
+For finer control of drift, use the constant matrix $B_0=H_t(x)$.
+The averaged derivative satisfies
+\[
+ \|\nabla\Phi_t-B_0\|_{L^\infty(T_{50})}
+ \le M\sqrt E (t^{-3/2}+2\sqrt{102R}/t)
+ \le 10^5M\sqrt E\,\sqrt R/w .
+\]
+The unsmoothed map is $2$-Lipschitz on $T_{51}$ by
+$\|H\|_{\mathrm{op}}\le1$ and \eqref{eq:blend}. Hence for $z\in T_{50}$,
+\begin{equation}\label{eq:drift}
+ |\Phi(z)-B_0(z-x)|\le4t+102R\cdot10^5M\sqrt E\,\sqrt R/w < w/10 ,
+\end{equation}
+using $\Phi(x)=0$ and $R^{3/2}=w^2$. Also $\|B_0^{-1}\|_{\mathrm{op}}\le2$.
+
+\subhead{Recovering the physical endpoint}
+Starting at $x$, follow the balanced word of $v$. As long as the current
+point lies in $T_{20}$ its next corner is within $2$ and lies in $T_{50}$.
+Overlapping balls ensure that its transported frame and label are the
+developed ones, so at step $i$ its image is $p_i$. By
+\eqref{eq:drift} applied at that point $z_i$ and at $y$,
+\[
+ |z_i-x-i(y-x)/m|\le 2(\sqrt3+w/5)< 4w .
+\]
+Induction keeps the entire path inside $T_{20}$. The last site maps to
+$\Phi(y)$, so injectivity gives $z_m=y$. A fixed word and framed start
+have a deterministic endpoint, proving the last assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:unmatched}
+The ordered pairs failing the small-energy condition in Lemma~\ref{lem:tube}
+satisfy
+\[
+ \sum_{\rm failed}|W(|x-y|)|\le 10^{85}\epsilon\EE .
+\]
+\end{lemma}
+\begin{proof}
+At each dyadic scale, a fixed particle $q$ lies in $T_{110}$ for at most
+$10^{20}R^4w^2$ ordered pairs. Indeed $|x-q|\le112R$.
+For fixed $x$, write $\ell=|q-x|$. If $\ell>220w$, the direction
+$y-x$ makes angle at most $\arcsin(110w/\ell)$ with $q-x$, by the
+distance from $q$ to the segment. Hence the possible $y$ are in a cylinder
+of radius $220Rw/\ell$ and length $4R$. Packing radius-$0.8$ balls after
+enlarging the cylinder gives at most $10^8 R^3 w^2/\ell^2$ sites.
+For $\ell\le220w$ use the ball bound $100R^3$.
+There are at most $10^3(k+1)^2$ sites $x$ in $k\le\ell<k+1$
+by the volume of the expanded annulus. For $\ell\le220w$ there are at
+most $(1+275w)^3$ choices of $x$ by packing, giving at most
+$100\cdot276^3 R^3w^3$ pairs. In the remaining shells
+$(k+1)^2/\ell^2\le4$ and there are at most $113R$ shells. Their
+contribution is at most $4\cdot113\cdot10^{11}R^4 w^2$.
+This gives the claim since $w\le R$.
+Charge each failed pair to $10^{60}E_{xy}$ and use \eqref{eq:norm}.
+The resulting geometric series is bounded by
+$10^{80}\epsilon\EE\sum_{j\ge0}2^{-j/2}$ since $w^2=R^{3/2}$.
+\end{proof}
+
+\section{Pressure cancellation for a nonpositive tail}\label{sec:tail}
+We use a separate copy of $Y$ for each local frame choice. This device
+will sum first-order contributions over all lattice directions even at a
+free surface.
+\begin{lemma}\label{lem:tail}
+For every admissible $Y$,
+\[
+ E_W(Y)\ \ge\ \frac{|Y|}{2}\sum_{v\in\LL\setminus\{0\}} W(|v|)
+             -10^{90}\epsilon\EE .
+\]
+\end{lemma}
+\begin{proof}
+Let $\mathcal F$ consist of the 48 frames over each regular site, with
+48 dummy copies over each irregular site. Write $d(f)=d_x$ for a state
+over $x$. For $s\in S$ let $T_s$ take $(x,F)$ to its corner neighbor
+$(y,G)$ in direction $s$ with closest frame, whenever both sites are regular.
+This is a partial injection because its inverse uses $-s$.
+Complete each $T_s$ arbitrarily to a permutation of the finite set $\mathcal F$.
+At a genuine transition put
+\[
+ \delta_s(f)=F^T(y-x)-s,\qquad A_s(f)=\skewpart(F^TG),\qquad
+ \skewpart(M)=(M-M^T)/2 .
+\]
+On every added transition set both quantities to zero. We have
+$|\delta_s(f)|\le10\sqrt{d(f)}$ and
+$\|A_s(f)\|_F\le50\sqrt{d(f)}$.
+
+\subhead{A linear functional for each word}
+Fix $v\ne0$ in $\LL$, write $l=|v|$, $n=v/l$, and use the word of
+Section~\ref{sec:tubes}. From $f_0=f$ let $f_{i+1}=T_{s_i}f_i$.
+With $\delta_i=\delta_{s_i}(f_i)$, $A_i=A_{s_i}(f_i)$ put
+\begin{equation}\label{eq:L}
+ L(f,v)=\sum_{i=0}^{m-1}n\cdot\big\{\delta_i+A_i(v-p_{i+1})\big\},
+ \qquad d(f,v)=\sum_{i=0}^{m-1}d(f_i).
+\end{equation}
+Skew symmetry kills the component of $v-p_{i+1}$ parallel to $v$
+in this scalar product. Its perpendicular component has length at most
+$\sqrt3$ by balance. Thus
+\begin{equation}\label{eq:linearbound}
+ |L(f,v)|^2\le 10^5m\,d(f,v).
+\end{equation}
+
+For a genuine path with endpoint distance $r$,
+\begin{equation}\label{eq:remainder}
+ |r-l-L(f,v)|\le10^6m^2 d(f,v),\qquad
+ |r-l|^2\le10^5m^3d(f,v).
+\end{equation}
+Here are the expansion details. Write $F_i$ for the successive frames,
+$R_i=F_i^TF_{i+1}$, $P_i=F_0^TF_i$, and
+$u=\sum_i\sqrt{d(f_i)}\le\sqrt{m d(f,v)}$.
+We have $\|R_i-I\|_F\le50\sqrt{d(f_i)}$ and
+$\|P_i-I\|_F\le50u$. Since
+$R_i-I-A_i=-(R_i-I)^T(R_i-I)/2$, telescoping
+$P_{i+1}-P_i=P_i(R_i-I)$ yields
+\[
+ \left\|P_i-I-\sum_{j<i} A_j\right\|_F\le4000u^2 .
+\]
+In the starting frame the displacement is $v+e=\sum_i P_i(s_i+\delta_i)$.
+Hence $|e|\le100mu$ and
+\[
+ \left| e-\sum_i\{\delta_i+A_i(v-p_{i+1})\}\right|\le10^4 m u^2 .
+\]
+Use $0\le|v+e|-l-n\cdot e\le |e|^2/(2l)$, from the tangent inequality
+for the square root, and $l\ge m$. This proves \eqref{eq:remainder}.
+
+\subhead{Comparing actual and virtual interactions}
+Each successful ordered pair of Lemma~\ref{lem:tube} is assigned once for
+each starting frame to $(f,v)$ using that lemma. There are 48 assignments
+per successful pair, with no state-word used twice. For an assigned $(f,v)$,
+set $C(f,v)=W(r)$. Set $C(f,v)=0$ for every unassigned state-word.
+In both cases,
+\begin{equation}\label{eq:taylor}
+ C(f,v)\ge W(l)+W'(l)L(f,v)-10^{11}\epsilon\,m^{-5}d(f,v).
+\end{equation}
+For assigned paths, $r\ge a$ and $l/2\le r\le2l$. The cost of replacing
+$r-l$ by $L$ in the linear term is at most $10^6\epsilon m^{-5}d(f,v)$.
+On the segment between $l$ and $r$, $|W''|\le2^8\epsilon l^{-8}$.
+The quadratic Taylor cost is thus at most
+$2^7\cdot10^5\epsilon m^{-5}d(f,v)$ by \eqref{eq:remainder}.
+For unassigned words with $|L|\le l/20$, use $l+L\ge
+0.95\sqrt3>a$ and $W(l+L)\le0$ to get
+$W(l)+W'(l)L\le 2\epsilon l^{-8}L^2$. For larger $|L|$,
+$W(l)\le0$ and $|W'(l)L|\le20\epsilon l^{-8}L^2$.
+Apply \eqref{eq:linearbound} in either case. This comparison requires
+no physical interpretation for an added permutation edge.
+
+\subhead{Summing skew and strain contributions}
+The starting states at any fixed position in the word run over all of
+$\mathcal F$ by permutation. For each $s$, the sums of $\delta_s$ and
+$A_s$ over $\mathcal F$ transform as a vector and a skew matrix under
+the signed permutations of the axes. Indeed replacing $F$ by $Fg$
+and $s$ by $g^Ts$ leaves the physical bond unchanged, and replaces
+$G$ by $Gg$, $\delta$ by $g^T\delta$ and $A$ by $g^TAg$.
+The set of genuine transitions is invariant under this relabeling.
+All other summands are zero. The completed permutations need not
+respect cubic symmetry. Their bijectivity is used only to sum over
+states at a fixed position, and the symmetry is needed only for the
+genuine edge fields.
+For $s=(1,1,1)$ invariance under ordinary coordinate permutations forces
+the vector sum to be parallel to $s$ and every entry of the skew sum to
+vanish (use each transposition). Transitivity gives a common scalar $\alpha$
+for which
+\[
+ \sum_f\delta_s(f)=\alpha s,\qquad \sum_f A_s(f)=0
+ \quad\text{for all }s\in S.
+\]
+It follows from \eqref{eq:L} and \eqref{eq:pressure} that
+\[
+ \sum_f L(f,v)=\alpha l,\qquad
+ \sum_{v\ne0} W'(l)\sum_f L(f,v)=0 .
+\]
+All sums converge absolutely by the word bound, the finite state set and
+\eqref{eq:norm}. Also $\sum_f d(f,v)=48m\EE$. There are at most
+$26m^2$ integer vectors of maximum norm $m$. Thus the total error in
+\eqref{eq:taylor}, divided by $96$, is at most
+$10^{11}\epsilon(48/96)\EE\sum_{m\ge1}26m^{-2}$.
+Finally $\sum_{f,v}C(f,v)/96$ is the successful part of the unordered
+energy. Adding back the failed pairs using Lemma~\ref{lem:unmatched}
+proves the assertion.
+\end{proof}
+
+\section{Free clusters and particle-centered limits}\label{sec:end}
+Combining \eqref{eq:local}, \eqref{eq:basebound} and
+Lemma~\ref{lem:tail} gives
+\[
+ E_U(Y)\ge |Y|e(U)+D(Y)/4
+\]
+on every admissible set, since $10^{96}\epsilon<1/12$. For arbitrary
+$X$ the deletion lemma yields, with $k=|X|-|Y|$,
+\begin{equation}\label{eq:master}
+ E_U(X)-|X|e(U)\ \ge\ \tfrac14 D(Y)+(1000-e(U))k .
+\end{equation}
+This proves stability.
+
+\subhead{Attainment}
+For fixed $N$ take a minimizing sequence. Eventually all configurations are
+admissible. Otherwise deletion and replacement of the removed particles
+at distances greater than $\sqrt{17}$ from one another and the retained set
+give a competitor lower by at least $1000$ because $U\le0$ there.
+Pass to a subsequence such that all pair distances have limits in $[a,\infty]$.
+Finite limiting distance defines equivalence classes by the triangle inequality.
+Within each class, translate a representative to zero and extract convergent
+coordinates. The class energies sum to the infimum since interactions between
+classes vanish in the limit. Place the limiting clusters at finite mutual distances
+greater than $\sqrt{17}$. All cross terms are nonpositive, so this configuration
+attains the infimum. Every exact minimizer is admissible by the same replacement
+argument.
+
+\subhead{Surface-order lower bound}
+Let $X$ be an exact minimizer and $s$ its number of nonfull sites.
+Put $K=\bigcup_{x\in X}\overline B(x,2)$. No point on a sphere of radius
+$2$ about a full site $x$ belongs to $\partial K$. Indeed for any unit
+direction $u$ choose an axial label $p$ with $u\cdot Q_xp\ge2/\sqrt3$.
+The corresponding displacement $z=y_p-x$ satisfies
+$4u\cdot z\ge4(2/\sqrt3-10h)>4+h\ge |z|^2$, so $|2u-z|<2$.
+Each coordinate projection of $K$ is therefore covered by the projected
+disks of the $s$ nonfull sites, by taking the last point of $K$ on each
+projecting line. Each projected area is at most $4\pi s$.
+The volume squared is bounded by the product of the three projected areas.
+Indeed bound the indicator of $K$ by the product of the projection
+indicators $f(y,z)g(x,z)h_1(x,y)$ and integrate. Cauchy--Schwarz in
+$z$, then in $(x,y)$, gives the product of the three $L^2$ norms.
+Packing balls of radius $0.8$ gives
+\[
+ \tfrac{4\pi}3(0.8)^3 N\le |K|\le(4\pi s)^{3/2}.
+\]
+Hence $D(X)/4\ge s/4\ge N^{2/3}/100$. Use \eqref{eq:master} with $k=0$.
+
+\subhead{Surface-order upper bound}
+Take $2k^3$ sites of $\LL$ by pairing each $2i$, $i\in\{0,\ldots,k-1\}^3$,
+with $2i+(1,1,1)$. At most $C k^2(1+|v|)$ sites lose their translate by
+a given $v\in\LL$ at the boundary, by counting coordinate slabs.
+Since $\sum_{v\ne0}(1+|v|)|U(|v|)|<\infty$, this changes the energy from
+$2k^3e(U)$ by $O(k^2)$. Taking the largest such $k$ with $2k^3\le N$,
+add the remaining $O(k^2)$ lattice sites from the next box. Their incident
+absolute energies are bounded by the same summable lattice interaction.
+This proves the claimed upper bound, including $N=1$ by adjusting the constant.
+
+\subhead{Local order}
+For a sequence as in the theorem, \eqref{eq:master} gives $k_N=o(N)$
+and $D(Y_N)=o(N)$. For each fixed $L$, the sum over retained centers
+of the defects in their radius-$L$ balls is $O_L(D(Y_N))$ by packing.
+At most $O_L(k_N)$ retained centers see a deleted particle in those balls,
+even if the deleted points cluster. Thus all but $o(N)$ retained centers
+have no deletion nearby and local defect below any prescribed fixed
+positive tolerance. Choose radii $L_N\to\infty$ slowly and tolerances
+$\eta_N\downarrow0$ slowly by a diagonal argument so that suitable centers
+$x_N$ exist. This choice also works for any subsequence of sizes tending
+to infinity.
+
+Translate these centers to zero. Uniform separation on each fixed compact
+set for large $N$ gives a vaguely convergent subsequence of counting measures
+by local compactness (or extraction on nested balls). The limit is the
+counting measure of a separated set $Z$ containing zero. Every site of $Z$
+has the exact full star. Indeed for sites converging to any fixed limit
+site, the ball of radius $2.1$ eventually contains precisely the center
+and its fourteen neighbors. The other sites are at distance at least
+$\sqrt{8-h}$ by admissibility. The fourteen neighbors remain distinct
+by separation, and the errors in all their squared distances tend to zero.
+Fix a frame $Q$ at zero. Along a corner step the three flipped corners
+force the next frame to agree exactly, by the frame argument above.
+The corner steps generate $\LL$, so $Q\LL\subset Z$. Its covering
+radius is below $a$, excluding additional sites. The periods are precisely
+the vectors of $Q\LL$, since a period must send zero to a lattice site.
+This proves Theorem~\ref{th:main}. \hfill$\square$
+
+
+\section{An open class with an inverse-sixth-power tail}\label{sec:open}
+The scalar normalization \eqref{eq:pressure} can be imposed by a change of
+length unit. We give the details because a restriction that each shell be
+a stationary point of the potential would exclude an open neighborhood.
+
+\begin{corollary}\label{cor:open}
+There is a nonempty open set of smooth pair potentials in the weighted
+$C^2$ norm below for which the conclusion of Theorem~\ref{th:main}
+holds with limiting lattice $Q(\lambda\LL)$ and bulk energy
+$e_\lambda(V)=\frac12\sum_{0\ne v\in\LL} V(\lambda|v|)$, for some
+$\lambda$ near one.
+This open set may be chosen with $V'(r)<0$ for $0<r\le1$.
+It contains examples equal to $-\tau(1+r^2)^{-3}$ at large $r$
+for some $\tau>0$. The neighborhood allows the individual shell
+positions and slopes to vary.
+\end{corollary}
+
+\begin{proof}
+Fix $\beta_3=\beta_4=1$ in \eqref{eq:base} and take $B$ as defined there
+also for $r<a$. Use the norm $\|\cdot\|_{**}$ given by \eqref{eq:norm}
+with the supremum over all $r>0$, and take the relative topology on
+smooth functions of finite norm. Put $r_0=\sqrt3$ and
+\[
+ g(r)=(1+r-r_0)\psi(20(r-r_0)),\quad
+ c=\frac{6}{8r_0}\sum_{0\ne v\in\LL} |v|^2(1+|v|^2)^{-4},
+ \quad f_0(r)=(1+r^2)^{-3}+c\,g(r).
+\]
+Here $g\ge0$, $g'(r_0)=1$, and no other BCC shell meets the support
+of $g$. Thus $W_*=-\tau f_0$ with
+$\tau=\epsilon/(4+4\|f_0\|_{**})$ satisfies \eqref{eq:pressure} and
+$\|W_*\|_{**}<\epsilon/4$. All distances obey
+$W_*(r)\le-\tau(1+r)^{-6}$ since $1+r^2\le(1+r)^2$. Put $U_*=B+W_*$.
+
+For a nearby potential $V$ define
+\[
+ P_V(t)=\sum_{v\in\LL\setminus\{0\}} |v| V'(t|v|).
+\]
+The series and its first derivative converge uniformly on $[0.99,1.01]$
+on bounded norm sets by comparison with $\sum_{v\ne0}|v|^{-6}$.
+At $t=1$, $P_{U_*}(1)=0$ and $P'_{U_*}(1)>0$. Indeed
+$B''(\sqrt j)=8j(H+\beta_j)/h^2$ for $j\in J$ and is zero at all
+other shells. The absolute tail correction is at most
+$\epsilon\sum_{m\ge1}26m^{-4}<100\epsilon$.
+On a sufficiently small interval around one, $P_{U_*}$ has positive
+derivative and opposite signs at the endpoints. These properties persist
+for all nearby $V$. The unique zero there, $\lambda=\lambda(V)$, tends
+to one as $V$ tends to $U_*$.
+
+Set $U(r)=V(\lambda r)$ and $W=U-B$. The scaled difference
+$(V-U_*)(\lambda\,\cdot)$ has norm at most $2\|V-U_*\|_{**}$ in the
+stated interval. Moreover $U_*(\lambda\,\cdot)\to U_*$ in that norm by
+the compact support of the bumps and the explicit rational tail.
+Thus $\|W-W_*\|_{**}<\tau/2$ after shrinking the neighborhood.
+This ensures strict negativity of $W$, the required derivative bounds
+and the core inequality. The chain rule gives \eqref{eq:pressure}
+because $\lambda P_V(\lambda)=0$ and the baseline pressure vanishes.
+The change of variables $X\mapsto X/\lambda$ identifies the two energies.
+Undoing it gives a particle-centered limit in the original length unit.
+
+To ensure a repulsive force, translate this whole open set of potentials
+by the fixed smooth function $K(r)=f(1.4-r)$, using the cutoff $f$
+defined after \eqref{eq:base}. It is nonnegative, has finite weighted norm and
+vanishes for $r\ge1.4$. Thus it preserves the core inequality and
+leaves all scaled comparisons for $r\ge a$ and the pressure unchanged.
+For $0<r\le1$ we have
+\[
+ K'(r)=-e^{-1/(1.4-r)}/(1.4-r)^2\le -e^{-5/2}/1.4^2<-0.04 .
+\]
+Since $B'=0$ there and $\|W_*\|_{**}<\epsilon/4$, shrinking the
+original neighborhood if needed gives $(V+K)'<0$ on that interval.
+Translation by $K$ preserves openness.
+\end{proof}
+
+\subhead{Interpretation}
+The weighted norm here allows bounded cores. The original $U_*$ alone
+has high positive core energy but $U_*'>0$ close to zero. The correction
+$K$ makes the force there repulsive. Adding a smooth, nonnegative
+singular term such as $r^{-12}f(1.4-r)$ preserves the energy and
+crystallization conclusions, since only the core hypothesis is affected.
+The corrected center $U_*+K$
+has positive individual slopes on every shell beyond the first, compensated
+by a negative slope on the first. Thus the infinite tail need not be
+flattened on a discrete set of radii. The tiny admissible amplitude in
+this construction is a sufficient bound, with no estimate of the largest
+possible perturbation. Decay of order $r^{-6}$ alone does not force
+$r^6V(r)$ to converge for every member of the weighted neighborhood.
+For instance a sufficiently small multiple of $r^{-6}\sin(\log r)$
+smoothly cut off near zero can be added to $U_*+K$ within this set.
+
+\subsection{Real analytic potentials with singular cores}
+\begin{corollary}\label{cor:analytic}
+For all sufficiently large integers $M$ there is a nonempty open set of
+coefficient vectors in $\R^{M+1}$ such that
+\[
+ V(r)=\sum_{j=0}^M a_j r^{-6-2j},\qquad a_0<0,\quad a_M>0,
+\]
+has the crystallization, attainment and energy conclusions of
+Corollary~\ref{cor:open}. In particular the interaction is real analytic
+on $(0,\infty)$, has a divergent repulsive core, and is strictly attractive
+at sufficiently large distances.
+\end{corollary}
+\begin{proof}
+For the energy and crystallization conclusions we need only weighted
+$C^2$ closeness to the uncorrected $U_*$ on $r\ge1.5$ and the separate
+bound $V\ge H/2$ on $0<r\le1.65$. We check the force directly below.
+In fact all the pressure terms have arguments at least $0.99\sqrt3>1.5$.
+The scaled comparison with $B$ only uses $r\ge a$, where $\lambda r>1.5$,
+and $r\le a$ implies $\lambda r<1.65$. Thus the argument applies to a
+singular $V$ under these two conditions.
+
+Put $t=r^{-2}$ and $F(t)=t^{-3}U_*(t^{-1/2})$ for $0<t\le1$.
+Near zero $F(t)=-\tau(1+t)^{-3}$, so $F$ extends smoothly to $[0,1]$.
+Choose a polynomial $P(t)=\sum p_j t^j$ arbitrarily close to $F$ in
+$C^2[0,1]$, by uniformly approximating $F''$ by a polynomial and
+integrating twice with matching initial data. Choose it once, with
+$p_0=-\tau$. For $M>\deg P$ define
+\[
+ A=2H+2\sum_j|p_j|,\qquad V_M(r)=t^3\big(P(t)+A t^M\big).
+\]
+For $t\ge1$ the leading power dominates and $V_M\ge 2H$.
+On $1\le r\le1.65$ the baseline is $H$, so $U_*\ge H-1$.
+Here $t^3P(t)$ approximates $U_*$ uniformly to within one and the
+extra term is nonnegative. This proves the core bound with room to spare.
+
+On $r\ge1.5$ the map $G(t)\mapsto t^3G(t)$, evaluated at $t=r^{-2}$,
+is bounded from $C^2[0,4/9]$ into the restricted weighted norm.
+Indeed $\partial_r=-2t^{3/2}\partial_t$, so the derivatives of orders
+$k=0,1,2$ are bounded by $C t^{3+k/2}\|G\|_{C^2}$.
+The norm of $At^M$ in $C^2[0,4/9]$ tends to zero as $M\to\infty$.
+First choosing the polynomial sufficiently accurately and then taking
+$M$ large proves the required closeness. For each such fixed $M$ the
+coefficient map is continuous in the restricted norm. Small coefficient
+changes preserve the strict bounds on $1\le r\le1.65$, the signs of the
+first and last coefficients and the dominance of the last coefficient
+over the sum of the absolute values of all lower ones by more than $H$
+for the core estimate at $t\ge1$. Throughout this neighborhood, for
+$0<r\le1$ we have
+\[
+ -rV'(r)\ge (6+2M)t^{3+M}
+ \left(a_M-\sum_{j<M}|a_j|\right)>0,
+\]
+since $t=r^{-2}\ge1$. This proves strict core repulsion and openness.
+\end{proof}
+This argument gives existence in finite-dimensional coefficient spaces.
+It provides neither a small degree bound nor a claim about the two-term
+Lennard--Jones potential. The explicit sufficient tests remain
+\eqref{eq:base}--\eqref{eq:pressure} after dilation.
+
+\section{A quantitative consequence for most particles}\label{sec:quantitative}
+We give a strengthening for exact minimizers. This section alone uses
+the geometric rigidity theorem of Friesecke, James and M\"uller \cite{fjm}.
+All lengths in the argument are in the normalized units of Theorem~\ref{th:main}.
+
+\begin{corollary}\label{cor:growing}
+Let $X_N$ be exact minimizers and let $1\le L=L_N=o(N^{1/9})$.
+For all but $o(N)$ sites $x$ there exists $Q=Q_{N,x}\in\OO(3)$ for which
+\[
+ \max\left\{\sup_{\substack{p\in X_N\\ |p-x|\le L}}\dist(p-x,Q\LL),
+ \ \sup_{\substack{v\in\LL\\ |v|\le L}}\dist(x+Qv,X_N)\right\}
+ \le C (L^3 N^{-1/3})^{1/4}.
+\]
+The comparison on either side uses the entire opposing set, avoiding
+ambiguities for sites on the boundary of the ball.
+\end{corollary}
+\begin{proof}
+Put $\gamma=L^3N^{-1/3}$ and $E_x=\sum_{q\in X_N\cap B(x,110L)}d_q$.
+The energy bound, \eqref{eq:master} and packing give
+$\sum_x E_x\le C L^3 N^{2/3}=C N\gamma$.
+Discard the at most $CN\sqrt\gamma$ centers with $E_x>\sqrt\gamma$.
+Fix a remaining $x$ and put $E=E_x$. For large $N$ every site in
+$B(x,110L)$ is regular. The coverage, transport and blending argument
+through \eqref{eq:blend} works verbatim on $B(x,100L)$, which is convex
+and has the same margin to the larger ball. It gives $\Phi(x)=0$,
+$\Phi(q)=\lambda_q\in\LL$ at the sites inside it, and the field $H_0$.
+
+Choose the initial frame with positive determinant. All transported
+frames have positive determinant by the short-edge bound and connectivity.
+On any overlap the weighted average $H_0$ differs from any one active
+transpose frame by at most $150\sqrt{d_q}$ using that frame's center $q$.
+Integrating as in \eqref{eq:blend} gives
+$\|\dist(\nabla\Phi,\mathrm{SO}(3))\|_{L^2}\le C\sqrt E$.
+Apply Theorem 2 of \cite{fjm} to the Lipschitz map $\Phi$ on the cube
+$x+(-55L,55L)^3$ inside this ball. It gives $R\in\mathrm{SO}(3)$ with
+$\|\nabla\Phi-R\|_{L^2}\le C\sqrt E$.
+The constant is scale independent by dilation. Thus
+$\|H_0-R\|_{L^2}\le C\sqrt E$ on the cube. On $B(x,50L)$ averaging over unit balls
+and using the gradient bound on $H_0$ gives $|H_0-R|\le C\sqrt E$.
+Consequently $G(z)=\Phi(z)-R(z-x)$ has both $L^2$ and $L^\infty$
+gradient norms bounded by $C\sqrt E$ there.
+
+Use the ball averages of Section~\ref{sec:tubes}. On $B(x,4L)$, integrating
+the scale derivative bound $C\sqrt E\min(1,t^{-3/2})$ gives
+$|G-G_L|\le C\sqrt E$. The averaged gradient is bounded by
+$C L^{-3/2}\sqrt E$ there. Comparison to $x$, where $G(x)=0$, gives
+\[
+ \sup_{z\in B(x,4L)}|\Phi(z)-R(z-x)|\le C\sqrt E.
+\]
+Every site in the smaller ball of radius $L$ therefore has the required
+approximation with $Q=R^T$. Conversely, follow a corner word for any
+$|v|\le L$ in $\LL$. It uses at most $L$ steps of length below $2$, so
+it stays inside $B(x,4L)$. The overlapping balls along the word
+give its endpoint label $v$.
+The same estimate gives the reverse approximation.
+\end{proof}
+
+\section{Relation to the literature and verification}
+The free-space limit here uses the particle-centered formulation of
+PC-6135 \cite{pc,review}. The geometric conditions are deliberately
+selective. Isotropic multiwell interactions are used in computational
+crystal design \cite{design}, including computational inverse design for
+BCC \cite{rst}. The present example has two deep wells,
+four additional low-energy windows and a high intervening penalty.
+Those design features and the long-range decay motivate the family.
+Its numerical parameters have no material-specific calibration.
+
+S\"ut\H{o}'s Fourier-space construction selects BCC at a distinguished
+density for infinite-volume ground states \cite{suto,suto2}.
+The imposed density and Fourier support assumptions differ from the
+finite free-cluster setting here. Flatley and Theil \cite{ft} treat FCC
+bulk energy using two- and three-body interactions. Their proof already
+uses a whole-lattice equilibrium condition (Eq.~2.13) and reflected
+lattice paths (Sections 5--6), with a pair-tail estimate of order
+$r^{-8}$ in Lemma 2.5. Here the local geometry follows from pair
+terms alone, and the tube count permits $r^{-6}$ decay. B\'etermin, De Luca
+and Petrache \cite{square} study square lattices in two dimensions.
+The work of Kreutz and Ziereis \cite{kz} studies rigidity and interfacial
+limits using site energies favoring local agreement with a reference lattice.
+In the present argument local agreement is deduced from radial pair energies.
+
+A related public submission by Nilsson \cite{nilsson} proposes an
+engineered FCC family with a restricted attractive-tail result. A separate
+finite-range extension uses a single pressure equation and variable
+spacing to obtain a relatively open class. It was consulted in developing
+this proof. Both arguments
+use removal of crowded sites, radial shell restrictions and defect estimates.
+The local classification here concerns a 14-site BCC environment.
+For the infinite-range comparison we use a tube around each physical pair,
+follow a balanced word in a transported frame, and average over all frame
+choices. In particular the open-set conclusion here allows nonzero
+individual shell slopes together with an infinite-range tail.
+These distinctions motivate
+review of the result as a separate candidate. Priority and the breadth
+of the physical class require independent assessment.
+
+\subhead{Verification status}
+The supplied integer checks certify the finite geometric computation.
+The tube argument and the comparison of energies are written proofs.
+The registered automatic target asks for the planar Lennard--Jones
+potential \cite{pc}. The result here addresses the broader sufficient-condition
+question by specializing to a family of smooth three-dimensional pair forces.
+The candidate has undergone internal mathematical and computational checks.
+No organizer decision, external peer review or full formal proof is asserted.
+
+\begin{thebibliography}{11}
+\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{pc}
+OpenRSI-Physics, \href{https://openrsi.foundation/openrsi-physics/\#commons/grand-challenges/PC-006135}{Crystallization from pair forces},
+Grand Challenge PC-6135, and
+\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-006135}{catalogue statement}.
+Accessed 13 December 2026.
+\bibitem{review}
+X. Blanc and M. Lewin, \emph{The crystallization conjecture: a review},
+\Arxiv{1504.01153}.
+\bibitem{design}
+J. Dshemuchadse et al., \emph{Moving beyond the constraints of chemistry via
+crystal structure discovery with isotropic multiwell pair potentials},
+Proc. Natl. Acad. Sci. USA \textbf{118} (2021), e2024034118.
+\href{https://doi.org/10.1073/pnas.2024034118}{doi:10.1073/pnas.2024034118}.
+\bibitem{rst}
+M. C. Rechtsman, F. H. Stillinger and S. Torquato,
+\emph{Self-assembly of the simple cubic lattice with an isotropic potential},
+\Arxiv{cond-mat/0606674}.
+\bibitem{suto}
+A. S\"ut\H{o}, \emph{Crystalline ground states for classical particles},
+\Arxiv{math-ph/0508004}.
+\bibitem{suto2}
+A. S\"ut\H{o}, \emph{From bcc to fcc: interplay between oscillating long-range
+and repulsive short-range forces}, \Arxiv{math-ph/0608041}.
+\bibitem{ft}
+L. Flatley and F. Theil, \emph{Face-centered cubic crystallization of atomistic
+configurations}, \Arxiv{1407.0692}.
+\bibitem{square}
+L. B\'etermin, L. De Luca and M. Petrache,
+\emph{Crystallization to the square lattice for a two-body potential},
+\Arxiv{1907.06105}.
+\bibitem{kz}
+L. Kreutz and T. Ziereis, \emph{Emergence of rigid polycrystals from atomistic
+systems with general interactions}, \Arxiv{2604.19239}.
+\bibitem{nilsson}
+W. Nilsson, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/510}{Physics Commons issue 510},
+11 December 2026, and
+\href{https://github.com/WillyNilsson/open-math-agents/blob/c87942c54f9b11d62e88c70fb612cec7d1c73847/research/pc6135_fcc/OPEN_CLASS_THEOREM.md}{finite-range FCC extension, commit \texttt{c87942c}}.
+Public submission, accessed 13 December 2026.
+\bibitem{fjm}
+G. Friesecke, S. M\"uller and R. D. James,
+\emph{Rigorous derivation of nonlinear plate theory and geometric rigidity},
+C. R. Acad. Sci. Paris, Ser. I \textbf{334} (2002), 173--178,
+\href{https://doi.org/10.1016/S1631-073X(02)02133-7}{Theorem 2}.
+\end{thebibliography}
+\end{document}

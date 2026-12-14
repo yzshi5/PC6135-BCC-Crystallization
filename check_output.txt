@@ -1,0 +1,6 @@
+No official checker verdict is available. The registered V1 Lean checker
+targets the planar 12-6 Lennard-Jones potential. It was not run.
+The submitted claim concerns the written sufficient-condition question
+in dimension three and requests mathematical review.
+
+See local_check_output.txt for the output of the local verification programs.

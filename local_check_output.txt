@@ -1,0 +1,54 @@
+PC-6135 BCC | Local verification only. No Lean verdict.
+
+--- basis.py ---
+Positive definite bases: 310
+Candidate counts per positive-definite basis: {0: 61, 1: 75, 2: 65, 3: 71, 4: 2, 5: 6, 6: 1, 9: 16, 11: 13}
+All 13 equality signatures are realized by the reference BCC star.
+
+--- anchors.py ---
+Squared anchor lengths | squared anchor distance | candidate and 11-core counts
+3, 3 |  3 | 58 -> 0
+3, 3 |  4 | 64 -> 12
+3, 3 |  8 | 70 -> 12
+3, 3 | 11 | 38 -> 0
+3, 4 |  3 | 66 -> 12
+3, 4 |  4 | 70 -> 0
+3, 4 |  8 | 86 -> 0
+3, 4 | 11 | 62 -> 12
+3, 4 | 12 | 54 -> 0
+4, 4 |  3 | 68 -> 0
+4, 4 |  4 | 76 -> 4 -> 0
+4, 4 |  8 | 100 -> 12
+4, 4 | 11 | 84 -> 0
+4, 4 | 12 | 80 -> 4 -> 0
+Verified maximum 14 and uniqueness up to orthogonal maps.
+
+--- cayley_menger.py ---
+Nondegenerate tetrahedron signatures: 310
+Five-point determinant tests: 133920
+Additional points per signature: {0: 61, 1: 75, 2: 65, 3: 71, 4: 2, 5: 6, 6: 1, 9: 16, 11: 13}
+All 13 maximal signatures match all 11 remaining BCC distance tuples.
+Rounded star verified. Maximum 14, unique up to orthogonal maps.
+
+--- audit.py ---
+Lattice shells through 17 (squared radius -> count): {3: 8, 4: 6, 8: 12, 11: 24, 12: 8, 16: 6}
+Selected rational inequalities and prefactors passed.
+Balanced words through m=128: 8384 one-coordinate tests passed.
+Cubic averaging: 48 frames, all 64 corner pairs and all vector/skew basis elements passed.
+Unit well depths and zero tail, BCC trial boxes (not optimized):
+k  particles  corner_bonds  axial_bonds  E+7N
+ 1         2             1            0     13
+ 2        16            27           24     61
+ 3        54           125          108    145
+ 4       128           343          288    265
+ 8      1024          3375         2688   1105
+12      3456         12167         9504   2521
+
+--- transport.py ---
+Synthetic partial graph: 768 states, 188 vectors, 2 completions.
+State-word tests: 288768
+All-real paths checked against endpoint derivatives: 12192
+Cubic sum, skew cancellation and visit identities passed with alpha = 1536
+
+PASS | Three finite geometry checks and all supplementary checks.
+The analytic proof and the scope of the result require expert review.
